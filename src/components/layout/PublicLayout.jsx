@@ -1,11 +1,20 @@
-import { Link, NavLink, Outlet } from 'react-router-dom'
-import { ArrowRight, Sparkles } from 'lucide-react'
+import { Link, NavLink, Outlet, useNavigate } from 'react-router-dom'
+import { ArrowRight, LogOut, Sparkles } from 'lucide-react'
 import ThemeToggle from '../ThemeToggle.jsx'
+import { useAuth } from '../../features/auth/useAuth.js'
 import './PublicLayout.css'
 
 const currentYear = new Date().getFullYear()
 
 function PublicLayout({ theme, onToggleTheme }) {
+  const { user, logoutDemo } = useAuth()
+  const navigate = useNavigate()
+
+  function handleLogout() {
+    logoutDemo()
+    navigate('/')
+  }
+
   return (
     <div className="public-layout">
       <header className="public-header">
@@ -22,7 +31,17 @@ function PublicLayout({ theme, onToggleTheme }) {
           </nav>
           <div className="public-header__actions">
             <ThemeToggle theme={theme} onToggleTheme={onToggleTheme} />
-            <Link className="public-dashboard-link" to="/dashboard">Student demo <ArrowRight size={15} /></Link>
+            {user ? (
+              <>
+                <Link className="public-dashboard-link" to="/dashboard">Student dashboard <ArrowRight size={15} /></Link>
+                <button className="icon-button" type="button" onClick={handleLogout} aria-label="Log out of demo account"><LogOut size={17} /></button>
+              </>
+            ) : (
+              <>
+                <Link className="public-signin-link" to="/login">Sign in</Link>
+                <Link className="public-dashboard-link" to="/register">Create account <ArrowRight size={15} /></Link>
+              </>
+            )}
           </div>
         </div>
       </header>

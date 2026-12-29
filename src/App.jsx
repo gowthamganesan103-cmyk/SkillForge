@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { Link, NavLink, Navigate, Route, Routes } from 'react-router-dom'
+import { Link, NavLink, Navigate, Route, Routes, useNavigate } from 'react-router-dom'
 import {
   ArrowDownRight,
   ArrowRight,
@@ -10,6 +10,7 @@ import {
   Flame,
   GraduationCap,
   LayoutDashboard,
+  LogOut,
   Search,
   Settings2,
   Sparkles,
@@ -18,9 +19,15 @@ import {
 } from 'lucide-react'
 import ThemeToggle from './components/ThemeToggle.jsx'
 import PublicLayout from './components/layout/PublicLayout.jsx'
+import { AuthProvider } from './features/auth/AuthContext.jsx'
+import { useAuth } from './features/auth/useAuth.js'
+import RequireAuth from './features/auth/RequireAuth.jsx'
 import AboutPage from './pages/public/AboutPage.jsx'
 import FeaturesPage from './pages/public/FeaturesPage.jsx'
 import LandingPage from './pages/public/LandingPage.jsx'
+import LoginPage from './pages/auth/LoginPage.jsx'
+import RegisterPage from './pages/auth/RegisterPage.jsx'
+import { Avatar } from './components/ui/index.jsx'
 import './App.css'
 
 const courses = [
@@ -60,7 +67,7 @@ const weeklyActivity = [
   { day: 'S', height: 76 },
 ]
 
-function Sidebar() {
+function Sidebar({ user }) {
   return (
     <aside className="sidebar" aria-label="Main navigation">
       <Link className="brand" to="/dashboard" aria-label="SkillForge dashboard">
@@ -87,15 +94,15 @@ function Sidebar() {
           <ArrowRight size={15} className="help-arrow" />
         </div>
         <div className="profile-switcher">
-          <span className="avatar">AL</span>
-          <span className="profile-copy"><strong>Alex Morgan</strong><span>Student account</span></span>
+          <Avatar name={user?.name || 'Alex Morgan'} size="small" />
+          <span className="profile-copy"><strong>{user?.name || 'Alex Morgan'}</strong><span>Demo student account</span></span>
         </div>
       </div>
     </aside>
   )
 }
 
-function Topbar({ theme, onToggleTheme }) {
+function Topbar({ theme, onToggleTheme, onLogout }) {
   return (
     <header className="topbar">
       <div className="breadcrumb"><span>Workspace</span><span className="breadcrumb-slash">/</span><strong>Overview</strong></div>
@@ -104,6 +111,9 @@ function Topbar({ theme, onToggleTheme }) {
           <Search size={16} aria-hidden="true" />
           <span>Browse courses...</span>
         </Link>
+        <button className="icon-button" type="button" onClick={onLogout} aria-label="Log out of demo account">
+          <LogOut size={17} />
+        </button>
         <ThemeToggle theme={theme} onToggleTheme={onToggleTheme} />
       </div>
     </header>
@@ -146,13 +156,15 @@ function CourseCard({ course }) {
   )
 }
 
-function Dashboard() {
+function Dashboard({ user }) {
+  const firstName = user?.name?.trim().split(/\s+/)[0] || 'Alex'
+
   return (
     <main className="main-content">
       <section className="welcome-row">
         <div>
           <div className="eyebrow"><span className="eyebrow-dot" /> YOUR LEARNING SPACE</div>
-          <h1>Good morning, Alex <span className="wave" aria-hidden="true">✦</span></h1>
+          <h1>Good morning, {firstName} <span className="wave" aria-hidden="true">✦</span></h1>
           <p className="welcome-copy">Small steps every day lead to big things. Let’s make today count.</p>
         </div>
         <Link className="primary-button" to="/courses"><BookOpen size={16} /> Explore courses</Link>
@@ -218,13 +230,21 @@ function CourseCatalog() {
   )
 }
 
-function StudentLayout({ theme, onToggleTheme, children }) {
+function StudentLayout({ theme, onToggleTheme }) {
+  const { user, logoutDemo } = useAuth()
+  const navigate = useNavigate()
+
+  function handleLogout() {
+    logoutDemo()
+    navigate('/login', { replace: true })
+  }
+
   return (
     <div className={`app-shell theme-${theme}`}>
-      <Sidebar />
+      <Sidebar user={user} />
       <div className="app-main">
-        <Topbar theme={theme} onToggleTheme={onToggleTheme} />
-        {children}
+        <Topbar theme={theme} onToggleTheme={onToggleTheme} onLogout={handleLogout} />
+        <Dashboard user={user} />
       </div>
     </div>
   )
@@ -242,22 +262,28 @@ function App() {
   }
 
   return (
-    <div className={`app-theme theme-${theme}`}>
-      <Routes>
-        <Route element={<PublicLayout theme={theme} onToggleTheme={toggleTheme} />}>
-          <Route index element={<LandingPage />} />
-          <Route path="about" element={<AboutPage />} />
-          <Route path="features" element={<FeaturesPage />} />
-          <Route path="courses" element={<CourseCatalog />} />
-          <Route path="*" element={<Navigate to="/" replace />} />
-        </Route>
-        <Route
-          path="/dashboard"
-          element={<StudentLayout theme={theme} onToggleTheme={toggleTheme}><Dashboard /></StudentLayout>}
-        />
-      </Routes>
-      <span className="sr-only">SkillForge is a learning platform demo. Authentication and course data are simulated.</span>
-    </div>
+    <AuthProvider>
+      <div className={`app-theme theme-${theme}`}>
+        <Routes>
+          <Route element={<PublicLayout theme={theme} onToggleTheme={toggleTheme} />}>
+            <Route index element={<LandingPage />} />
+            <Route path="about" element={<AboutPage />} />
+            <Route path="features" element={<FeaturesPage />} />
+            <Route path="courses" element={<CourseCatalog />} />
+            <Route path="login" element={<LoginPage />} />
+            <Route path="register" element={<RegisterPage />} />
+            <Route path="*" element={<Navigate to="/" replace />} />
+          </Route>
+          <Route element={<RequireAuth />}>
+            <Route
+              path="/dashboard"
+              element={<StudentLayout theme={theme} onToggleTheme={toggleTheme} />}
+            />
+          </Route>
+        </Routes>
+        <span className="sr-only">SkillForge is a learning platform demo. Authentication and course data are simulated.</span>
+      </div>
+    </AuthProvider>
   )
 }
 
