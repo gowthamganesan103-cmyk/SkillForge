@@ -213,7 +213,7 @@ function CourseCatalog() {
       <div className="eyebrow"><span className="eyebrow-dot" /> SKILLFORGE LIBRARY</div>
       <h1>Explore courses</h1>
       <p className="welcome-copy">Find your next skill to build. Course discovery is coming soon.</p>
-      <div className="catalog-placeholder"><BookOpen size={26} /><h2>Your next chapter starts here</h2><p>We’re preparing a curated library of practical, expert-led courses.</p><Link className="text-link" to="/">Back to overview <ArrowRight size={14} /></Link></div>
+      <div className="catalog-placeholder"><BookOpen size={26} /><h2>Your next chapter starts here</h2><p>We’re preparing a curated library of practical, expert-led courses.</p><Link className="text-link" to="/dashboard">Back to overview <ArrowRight size={14} /></Link></div>
     </main>
   )
 }
