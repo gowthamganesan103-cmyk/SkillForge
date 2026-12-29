@@ -11,6 +11,13 @@ SkillForge is a frontend-only demo of a skill-learning and career-development pl
 - Light and dark appearance with the selected theme saved in local storage.
 - Keyboard-visible focus, semantic landmarks, and accessible labels for controls and progress indicators.
 - React Router navigation, Tailwind CSS, Lucide icons, Vitest/React Testing Library unit tests, and Playwright browser checks.
+- Shared UI primitives and design tokens in `src/components/ui/`.
+
+## Design system
+
+Global design tokens for color, typography, spacing, radius, shadows, and focus rings live in `src/index.css`. Semantic surface, text, and brand tokens switch with the `.theme-dark` class.
+
+Import reusable components from `src/components/ui/index.jsx`: `Button`, `Input`, `Select`, `Textarea`, `Card`, `Badge`, `Avatar`, `Spinner`, and `EmptyState`. Form controls connect their visible labels, hints, and validation messages to the native elements for assistive technology.
 
 ## Tech stack
 
