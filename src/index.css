@@ -88,7 +88,15 @@
   --color-warning-700: #f0c47a;
   --color-danger-50: #3f2425;
   --color-danger-700: #f0a09c;
+  --canvas: var(--color-gray-50);
+  --surface: var(--color-white);
   --surface-subtle: #22222e;
+  --ink: var(--color-gray-900);
+  --muted: var(--color-gray-500);
+  --muted-strong: var(--color-gray-700);
+  --line: var(--color-gray-100);
+  --purple: var(--color-primary-500);
+  --purple-soft: var(--color-primary-50);
   --shadow: 0 8px 28px rgba(0, 0, 0, 0.12);
   --focus-ring: 0 0 0 3px rgba(162, 139, 255, 0.3);
 }
