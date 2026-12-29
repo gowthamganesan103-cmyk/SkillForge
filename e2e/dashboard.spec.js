@@ -20,3 +20,17 @@ test('dashboard fits common desktop, tablet, and mobile viewports', async ({ pag
     expect(pageWidth, `horizontal overflow at ${width}px viewport`).toBeLessThanOrEqual(width)
   }
 })
+
+test('design tokens and dashboard respond to the saved theme selection', async ({ page }) => {
+  await page.goto('/')
+  const appShell = page.locator('.app-shell')
+
+  await expect.poll(() => appShell.evaluate((element) => getComputedStyle(element).getPropertyValue('--color-primary-500').trim())).toBe('#7657e8')
+  await expect.poll(() => appShell.evaluate((element) => getComputedStyle(element).getPropertyValue('--surface').trim())).toBe('#ffffff')
+  await page.getByRole('button', { name: 'Switch to dark mode' }).click()
+  await expect(appShell).toHaveClass(/theme-dark/)
+  await expect.poll(() => appShell.evaluate((element) => getComputedStyle(element).getPropertyValue('--color-primary-500').trim())).toBe('#a28bff')
+  await expect.poll(() => appShell.evaluate((element) => getComputedStyle(element).getPropertyValue('--color-success-50').trim())).toBe('#18382e')
+  await expect.poll(() => appShell.evaluate((element) => getComputedStyle(element).getPropertyValue('--surface').trim())).toBe('#1d1d28')
+  await expect(page.getByRole('button', { name: 'Switch to light mode' })).toBeVisible()
+})
