@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { Link, NavLink, Route, Routes } from 'react-router-dom'
+import { Link, NavLink, Navigate, Route, Routes } from 'react-router-dom'
 import {
   ArrowDownRight,
   ArrowRight,
@@ -10,14 +10,17 @@ import {
   Flame,
   GraduationCap,
   LayoutDashboard,
-  Moon,
   Search,
   Settings2,
   Sparkles,
-  Sun,
   Target,
   TrendingUp,
 } from 'lucide-react'
+import ThemeToggle from './components/ThemeToggle.jsx'
+import PublicLayout from './components/layout/PublicLayout.jsx'
+import AboutPage from './pages/public/AboutPage.jsx'
+import FeaturesPage from './pages/public/FeaturesPage.jsx'
+import LandingPage from './pages/public/LandingPage.jsx'
 import './App.css'
 
 const courses = [
@@ -60,14 +63,14 @@ const weeklyActivity = [
 function Sidebar() {
   return (
     <aside className="sidebar" aria-label="Main navigation">
-      <Link className="brand" to="/" aria-label="SkillForge home">
+      <Link className="brand" to="/dashboard" aria-label="SkillForge dashboard">
         <span className="brand-mark"><Sparkles size={19} strokeWidth={2.4} /></span>
         <span>skillforge<span className="brand-period">.</span></span>
       </Link>
 
       <div className="workspace-label">WORKSPACE</div>
       <nav className="side-nav">
-        <NavLink end to="/" className={({ isActive }) => `nav-link${isActive ? ' active' : ''}`}>
+        <NavLink end to="/dashboard" className={({ isActive }) => `nav-link${isActive ? ' active' : ''}`}>
           <LayoutDashboard size={18} />
           <span>Overview</span>
         </NavLink>
@@ -101,9 +104,7 @@ function Topbar({ theme, onToggleTheme }) {
           <Search size={16} aria-hidden="true" />
           <span>Browse courses...</span>
         </Link>
-        <button className="icon-button theme-button" type="button" onClick={onToggleTheme} aria-label={theme === 'light' ? 'Switch to dark mode' : 'Switch to light mode'}>
-          {theme === 'light' ? <Moon size={18} /> : <Sun size={18} />}
-        </button>
+        <ThemeToggle theme={theme} onToggleTheme={onToggleTheme} />
       </div>
     </header>
   )
@@ -217,6 +218,18 @@ function CourseCatalog() {
   )
 }
 
+function StudentLayout({ theme, onToggleTheme, children }) {
+  return (
+    <div className={`app-shell theme-${theme}`}>
+      <Sidebar />
+      <div className="app-main">
+        <Topbar theme={theme} onToggleTheme={onToggleTheme} />
+        {children}
+      </div>
+    </div>
+  )
+}
+
 function App() {
   const [theme, setTheme] = useState(() => localStorage.getItem('skillforge-theme') || 'light')
 
@@ -229,16 +242,20 @@ function App() {
   }
 
   return (
-    <div className={`app-shell theme-${theme}`}>
-      <Sidebar />
-      <div className="app-main">
-        <Topbar theme={theme} onToggleTheme={toggleTheme} />
-        <Routes>
-          <Route path="/" element={<Dashboard />} />
-          <Route path="/courses" element={<CourseCatalog />} />
-          <Route path="*" element={<CourseCatalog />} />
-        </Routes>
-      </div>
+    <div className={`app-theme theme-${theme}`}>
+      <Routes>
+        <Route element={<PublicLayout theme={theme} onToggleTheme={toggleTheme} />}>
+          <Route index element={<LandingPage />} />
+          <Route path="about" element={<AboutPage />} />
+          <Route path="features" element={<FeaturesPage />} />
+          <Route path="courses" element={<CourseCatalog />} />
+          <Route path="*" element={<Navigate to="/" replace />} />
+        </Route>
+        <Route
+          path="/dashboard"
+          element={<StudentLayout theme={theme} onToggleTheme={toggleTheme}><Dashboard /></StudentLayout>}
+        />
+      </Routes>
       <span className="sr-only">SkillForge is a learning platform demo. Authentication and course data are simulated.</span>
     </div>
   )

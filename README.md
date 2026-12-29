@@ -6,8 +6,8 @@ SkillForge is a frontend-only demo of a skill-learning and career-development pl
 
 ## Features
 
-- Responsive student dashboard with sample learning statistics and course progress.
-- Course catalog route placeholder for future course discovery.
+- Public landing, About, Features, and course catalog placeholder pages.
+- Responsive student dashboard at `/dashboard` with sample learning statistics and course progress.
 - Light and dark appearance with the selected theme saved in local storage.
 - Keyboard-visible focus, semantic landmarks, and accessible labels for controls and progress indicators.
 - React Router navigation, Tailwind CSS, Lucide icons, Vitest/React Testing Library unit tests, and Playwright browser checks.
@@ -49,19 +49,25 @@ Screenshots will be added as the interface evolves.
 
 ```text
 src/
-  App.jsx           Application shell and dashboard
-  App.css           Responsive dashboard styles
-  App.test.jsx      App shell behavior tests
-  index.css         Global styles and Tailwind layers
-  main.jsx          React entry point and router
-  test-setup.js     Testing Library matchers
+  App.jsx                    Application routes and demo dashboard
+  App.css                    Responsive student dashboard styles
+  App.test.jsx               App shell and route behavior tests
+  components/
+    layout/PublicLayout.jsx  Shared public navigation and footer
+    ui/                      Reusable UI components and tests
+  pages/public/              Landing, About, and Features pages
+  index.css                  Global styles and design tokens
+  main.jsx                   React entry point and router
+  test-setup.js              Testing Library matchers
+e2e/
+  dashboard.spec.js          Navigation, theme, and responsive checks
 tailwind.config.js
 vite.config.js
 ```
 
 ## Demo account
 
-The dashboard displays a sample student named Alex Morgan. No login is required and no credentials are used.
+The dashboard is available at `/dashboard` and displays a sample student named Alex Morgan. No login is required and no credentials are used.
 
 ## Known limitations
 
