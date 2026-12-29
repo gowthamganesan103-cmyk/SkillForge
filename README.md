@@ -1,0 +1,67 @@
+# SkillForge
+
+SkillForge is a frontend-only demo of a skill-learning and career-development platform. This first iteration establishes the responsive application shell, student learning overview, and the tools for building and testing future features.
+
+> **Demo only:** Sign-in, course progress, learning statistics, and sample course data are illustrative. There is no backend, real authentication, course delivery, or certificate issuance.
+
+## Features
+
+- Responsive student dashboard with sample learning statistics and course progress.
+- Course catalog route placeholder for future course discovery.
+- Light and dark appearance with the selected theme saved in local storage.
+- Keyboard-visible focus, semantic landmarks, and accessible labels for controls and progress indicators.
+- React Router navigation, Tailwind CSS, Lucide icons, Vitest/React Testing Library unit tests, and Playwright browser checks.
+
+## Tech stack
+
+React, Vite, JavaScript, Tailwind CSS, React Router, Recharts, Lucide React, Vitest, React Testing Library, and jsdom.
+
+## Getting started
+
+Requirements: Node.js 20.19+ and npm.
+
+```sh
+npm install
+npm run dev
+```
+
+## Checks
+
+```sh
+npm test
+npm run test:e2e
+npm run build
+npm run lint
+```
+
+## Screenshots
+
+Screenshots will be added as the interface evolves.
+
+## Project structure
+
+```text
+src/
+  App.jsx           Application shell and dashboard
+  App.css           Responsive dashboard styles
+  App.test.jsx      App shell behavior tests
+  index.css         Global styles and Tailwind layers
+  main.jsx          React entry point and router
+  test-setup.js     Testing Library matchers
+tailwind.config.js
+vite.config.js
+```
+
+## Demo account
+
+The dashboard displays a sample student named Alex Morgan. No login is required and no credentials are used.
+
+## Known limitations
+
+- The course catalog is a placeholder; course information and progress are static examples.
+- User accounts, administration, notifications, quizzes, certificates, and analytics are not connected to services.
+- Local storage is only used to remember the appearance preference.
+
+## Future enhancements
+
+Expand the public pages, course discovery, learning flows, assessments, profile settings, and administration UI in separately tested increments.
