@@ -68,6 +68,7 @@
   --shadow: var(--shadow-md);
 }
 
+.app-theme.theme-dark,
 .app-shell.theme-dark {
   color-scheme: dark;
   --color-gray-50: #14141c;
