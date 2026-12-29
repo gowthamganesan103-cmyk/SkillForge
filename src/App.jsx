@@ -3,17 +3,14 @@ import { Link, NavLink, Route, Routes } from 'react-router-dom'
 import {
   ArrowDownRight,
   ArrowRight,
-  Bell,
   BookOpen,
   CheckCircle2,
-  ChevronDown,
   CircleHelp,
   Clock3,
   Flame,
   GraduationCap,
   LayoutDashboard,
   Moon,
-  MoreHorizontal,
   Search,
   Settings2,
   Sparkles,
@@ -86,11 +83,10 @@ function Sidebar() {
           <div><strong>Need a hand?</strong><span>We’re here to help</span></div>
           <ArrowRight size={15} className="help-arrow" />
         </div>
-        <button className="profile-switcher" type="button" aria-label="Account menu">
+        <div className="profile-switcher">
           <span className="avatar">AL</span>
           <span className="profile-copy"><strong>Alex Morgan</strong><span>Student account</span></span>
-          <MoreHorizontal size={19} />
-        </button>
+        </div>
       </div>
     </aside>
   )
@@ -101,16 +97,12 @@ function Topbar({ theme, onToggleTheme }) {
     <header className="topbar">
       <div className="breadcrumb"><span>Workspace</span><span className="breadcrumb-slash">/</span><strong>Overview</strong></div>
       <div className="topbar-actions">
-        <label className="search-box">
+        <Link className="search-box" to="/courses" aria-label="Browse courses">
           <Search size={16} aria-hidden="true" />
-          <input type="search" aria-label="Search courses" placeholder="Search anything..." />
-          <kbd>⌘ K</kbd>
-        </label>
+          <span>Browse courses...</span>
+        </Link>
         <button className="icon-button theme-button" type="button" onClick={onToggleTheme} aria-label={theme === 'light' ? 'Switch to dark mode' : 'Switch to light mode'}>
           {theme === 'light' ? <Moon size={18} /> : <Sun size={18} />}
-        </button>
-        <button className="icon-button notification-button" type="button" aria-label="Notifications">
-          <Bell size={18} /><span className="notification-dot" />
         </button>
       </div>
     </header>
@@ -142,7 +134,6 @@ function CourseCard({ course }) {
       <div className="course-content">
         <div className="course-title-row">
           <div><h3>{course.title}</h3><p>with {course.instructor}</p></div>
-          <button className="subtle-icon" type="button" aria-label={`More options for ${course.title}`}><MoreHorizontal size={18} /></button>
         </div>
         <div className="progress-meta"><span>Course progress</span><strong>{course.progress}%</strong></div>
         <div className="progress-track" role="progressbar" aria-label={`${course.title} progress`} aria-valuenow={course.progress} aria-valuemin="0" aria-valuemax="100">
@@ -186,7 +177,7 @@ function Dashboard() {
           <section className="panel activity-panel" aria-labelledby="activity-heading">
             <div className="panel-heading compact-heading">
               <div><span className="section-kicker">YOUR CONSISTENCY</span><h2 id="activity-heading">Weekly activity</h2></div>
-              <button className="period-button" type="button">This week <ChevronDown size={14} /></button>
+              <span className="period-label">This week</span>
             </div>
             <div className="activity-total"><strong>6.4<span> hrs</span></strong><span className="activity-change"><TrendingUp size={13} /> 12% <span>vs last week</span></span></div>
             <div className="activity-chart" role="img" aria-label="Weekly learning hours: Monday through Sunday">
