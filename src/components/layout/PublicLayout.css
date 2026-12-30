@@ -76,6 +76,15 @@
   gap: 10px;
 }
 
+.public-signin-link {
+  color: var(--muted-strong);
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.public-signin-link:hover { color: var(--purple); }
+
 .public-dashboard-link {
   display: inline-flex;
   min-height: 38px;
@@ -135,6 +144,7 @@
   .public-brand__mark { width: 27px; height: 27px; }
   .public-header__actions { gap: 7px; }
   .public-dashboard-link { min-height: 34px; padding: 0 9px; font-size: 10px; }
+  .public-signin-link { font-size: 10px; }
   .public-nav { justify-content: space-between; }
   .public-nav__link { padding: 7px 8px; }
   .public-footer { width: calc(100% - 24px); }
