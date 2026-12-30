@@ -17,6 +17,7 @@ function PublicLayout({ theme, onToggleTheme }) {
 
   return (
     <div className="public-layout">
+      <a className="sr-only" href="#main-content">Skip to main content</a>
       <header className="public-header">
         <div className="public-header__inner">
           <Link className="public-brand" to="/" aria-label="SkillForge home">
@@ -28,6 +29,7 @@ function PublicLayout({ theme, onToggleTheme }) {
             <NavLink to="/about" className={({ isActive }) => `public-nav__link${isActive ? ' is-active' : ''}`}>About</NavLink>
             <NavLink to="/features" className={({ isActive }) => `public-nav__link${isActive ? ' is-active' : ''}`}>Features</NavLink>
             <NavLink to="/courses" className={({ isActive }) => `public-nav__link${isActive ? ' is-active' : ''}`}>Courses</NavLink>
+            <NavLink to="/contact" className={({ isActive }) => `public-nav__link${isActive ? ' is-active' : ''}`}>Contact</NavLink>
           </nav>
           <div className="public-header__actions">
             <ThemeToggle theme={theme} onToggleTheme={onToggleTheme} />
@@ -45,13 +47,21 @@ function PublicLayout({ theme, onToggleTheme }) {
           </div>
         </div>
       </header>
-      <Outlet />
+      <div id="main-content">
+        <Outlet />
+      </div>
       <footer className="public-footer">
         <Link className="public-brand public-brand--footer" to="/" aria-label="SkillForge home">
           <span className="public-brand__mark"><Sparkles size={16} strokeWidth={2.4} /></span>
           <span>skillforge<span className="public-brand__period">.</span></span>
         </Link>
         <p>Build skills with intention. <span>SkillForge is a frontend demo with sample learning data.</span></p>
+        <nav aria-label="Footer navigation" style={{ display: 'flex', flexWrap: 'wrap', gap: '0.85rem', fontSize: '0.8rem' }}>
+          <Link to="/help">Help Center</Link>
+          <Link to="/support">Support</Link>
+          <Link to="/privacy">Privacy</Link>
+          <Link to="/terms">Terms</Link>
+        </nav>
         <span className="public-footer__copyright">© {currentYear} SkillForge demo</span>
       </footer>
     </div>
