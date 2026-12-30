@@ -1,80 +1,62 @@
 # SkillForge
 
-SkillForge is a frontend-only demo of a skill-learning and career-development platform. This first iteration establishes the responsive application shell, student learning overview, and the tools for building and testing future features.
+SkillForge is a complete, responsive frontend demo for a modern online learning and career development platform built with **React 19, Vite, Tailwind CSS, React Router, Lucide Icons, Vitest, and Playwright**.
 
-> **Demo only:** Sign-in, course progress, learning statistics, and sample course data are illustrative. There is no backend, real authentication, course delivery, or certificate issuance.
+> **Demo disclaimer:** Authentication, roles, payments/pricing, enrollment, progress, certificates, and analytics are simulated strictly in the browser using `localStorage`. Do **not** use real passwords or sensitive data.
 
-## Features
+## Modules & Features
 
-- Public landing, About, Features, and course catalog placeholder pages.
-- Responsive student dashboard at `/dashboard` with sample learning statistics and course progress.
-- Light and dark appearance with the selected theme saved in local storage.
-- Keyboard-visible focus, semantic landmarks, and accessible labels for controls and progress indicators.
-- React Router navigation, Tailwind CSS, Lucide icons, Vitest/React Testing Library unit tests, and Playwright browser checks.
-- Shared UI primitives and design tokens in `src/components/ui/`.
+### Public Website
+- Landing page with hero preview, platform features, popular courses, learning categories, testimonials, pricing tiers, and interactive FAQ accordion
+- About, Features, Contact (validated demo form), Privacy Policy, Terms & Conditions, Help Center, Support ticket form, and 404 Not Found page
 
-## Design system
+### Authentication (Demo)
+- Login with password visibility toggle, Remember Me, demo role selector (`student`, `instructor`, `admin`), and Forgot/Reset Password demo flows
+- Registration with validation and password confirmation
+- Protected routes with `RequireAuth` and `allowedRoles` enforcement
 
-Global design tokens for color, typography, spacing, radius, shadows, and focus rings live in `src/index.css`. Semantic surface, text, and brand tokens switch with the `.theme-dark` class.
+### Student Experience
+- Student dashboard with learning stats, course progress, weekly activity chart, upcoming deadlines, recent updates, and milestone roadmap
+- Responsive Course Catalog (`/courses`) with search, category/level/price filters, sorting, enrollment, wishlist, and bookmarks
+- Course Details (`/courses/:courseId`), My Courses (`/my-courses`), Wishlist & Bookmarks (`/wishlist`), and Global Search (`/search`)
+- Course Player (`/learn/:courseId`) with simulated video stage, curriculum navigation, completion toggles, persistent notes, and resources
+- Interactive Quiz & Assignments (`/learn/:courseId/quiz`) and printable Certificates (`/certificates`)
 
-Import reusable components from `src/components/ui/index.jsx`: `Button`, `Input`, `Select`, `Textarea`, `Card`, `Badge`, `Avatar`, `Spinner`, and `EmptyState`. Form controls connect their visible labels, hints, and validation messages to the native elements for assistive technology.
+### Instructor & Admin Dashboards
+- **Instructor (`/instructor`):** Overview KPIs, course creator/editor with curriculum builder, publish/draft table, students & earnings analytics with CSV export, and review replies
+- **Admin (`/admin`):** Platform overview, user management (search, role filter, role update, suspend/activate), course approvals/archiving, category management, analytics, and auditable CSV activity logs
 
-## Tech stack
+### Account & Community
+- Profile editing, Settings (notifications, privacy, password validation, theme toggle, reset workspace), Notifications Center, Discussion Forum, Messages inbox, and Leaderboard & Achievements
 
-React, Vite, JavaScript, Tailwind CSS, React Router, Recharts, Lucide React, Vitest, React Testing Library, and jsdom.
+### Design System
+Exported from `src/components/ui/index.jsx`: `Button`, `Input`, `Select`, `Textarea`, `Card`, `Badge`, `Avatar`, `Spinner`, `EmptyState`, `ErrorState`, `Skeleton`, `Tooltip`, `Modal`, `Tabs`, `Dropdown`, `ToastProvider`/`useToast`. Supports light and dark themes via CSS tokens.
 
-## Getting started
-
-Requirements: Node.js 20.19+ and npm.
+## Getting Started
 
 ```sh
-npm install
+npm ci
 npm run dev
 ```
 
-## Checks
+## Scripts
 
 ```sh
-npm test
-npm run test:e2e
-npm run build
-npm run lint
+npm test          # Run Vitest unit & integration suite
+npm run test:e2e  # Run Playwright end-to-end & responsive specs
+npm run build     # Create production build in dist/
+npm run lint      # Run oxlint
 ```
 
-## Screenshots
+## Demo Access
+Use any valid email address and any password of 8+ characters on `/login` and choose your role:
+- `student` — Student dashboard, courses, player, community, profile
+- `instructor` — Adds `/instructor` studio routes
+- `admin` — Grants access to both `/instructor` and `/admin` routes
 
-Screenshots will be added as the interface evolves.
+## Documentation & Architecture
+See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for the complete provider architecture, route map, design tokens, and accessibility conventions.
 
-## Project structure
-
-```text
-src/
-  App.jsx                    Application routes and demo dashboard
-  App.css                    Responsive student dashboard styles
-  App.test.jsx               App shell and route behavior tests
-  components/
-    layout/PublicLayout.jsx  Shared public navigation and footer
-    ui/                      Reusable UI components and tests
-  pages/public/              Landing, About, and Features pages
-  index.css                  Global styles and design tokens
-  main.jsx                   React entry point and router
-  test-setup.js              Testing Library matchers
-e2e/
-  dashboard.spec.js          Navigation, theme, and responsive checks
-tailwind.config.js
-vite.config.js
-```
-
-## Demo account
-
-The dashboard is available at `/dashboard` and displays a sample student named Alex Morgan. No login is required and no credentials are used.
-
-## Known limitations
-
-- The course catalog is a placeholder; course information and progress are static examples.
-- User accounts, administration, notifications, quizzes, certificates, and analytics are not connected to services.
-- Local storage is only used to remember the appearance preference.
-
-## Future enhancements
-
-Expand the public pages, course discovery, learning flows, assessments, profile settings, and administration UI in separately tested increments.
+## Known Limitations
+- All data is client-side (`localStorage`) with no backend API, email delivery, real payment processing, or video streaming.
+- On some Windows environments with Application Control policies, the optional native `oxlint` binary may be blocked by OS policy.
