@@ -51,12 +51,12 @@ describe('SkillForge app shell', () => {
     expect(screen.getAllByRole('progressbar')).toHaveLength(3)
   })
 
-  it('provides a course placeholder and returns to the student overview', async () => {
+  it('renders the interactive course catalog and returns to the student overview', async () => {
     const user = userEvent.setup()
     renderApp('/courses', true)
 
     expect(screen.getByRole('heading', { name: 'Explore courses' })).toBeInTheDocument()
-    expect(screen.getByText(/course discovery is coming soon/i)).toBeInTheDocument()
+    expect(screen.getByText(/showing 5 of 5 courses/i)).toBeInTheDocument()
     await user.click(screen.getByRole('link', { name: /back to overview/i }))
     expect(screen.getByRole('heading', { name: /good morning, alex/i })).toBeInTheDocument()
   })
