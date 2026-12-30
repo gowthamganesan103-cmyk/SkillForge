@@ -20,24 +20,24 @@ describe('Role-aware navigation integration', () => {
 
   it('hides Instructor and Admin links from students', () => {
     renderWithRole('/dashboard', 'student')
-    const nav = screen.getByRole('navigation', { name: 'Main navigation' })
-    expect(within(nav).queryByRole('link', { name: 'Instructor' })).not.toBeInTheDocument()
-    expect(within(nav).queryByRole('link', { name: 'Admin' })).not.toBeInTheDocument()
+    const sidebar = screen.getByRole('complementary', { name: 'Main navigation' })
+    expect(within(sidebar).queryByRole('link', { name: 'Instructor' })).not.toBeInTheDocument()
+    expect(within(sidebar).queryByRole('link', { name: 'Admin' })).not.toBeInTheDocument()
   })
 
   it('shows Instructor link only to instructors and redirects /admin', () => {
     renderWithRole('/admin', 'instructor')
-    const nav = screen.getByRole('navigation', { name: 'Main navigation' })
-    expect(within(nav).getByRole('link', { name: 'Instructor' })).toBeInTheDocument()
-    expect(within(nav).queryByRole('link', { name: 'Admin' })).not.toBeInTheDocument()
+    const sidebar = screen.getByRole('complementary', { name: 'Main navigation' })
+    expect(within(sidebar).getByRole('link', { name: 'Instructor' })).toBeInTheDocument()
+    expect(within(sidebar).queryByRole('link', { name: 'Admin' })).not.toBeInTheDocument()
     expect(screen.getByRole('heading', { name: /good morning, demo/i })).toBeInTheDocument()
   })
 
   it('grants admins access to both Instructor and Admin portals', () => {
     renderWithRole('/admin', 'admin')
-    const nav = screen.getByRole('navigation', { name: 'Main navigation' })
-    expect(within(nav).getByRole('link', { name: 'Instructor' })).toBeInTheDocument()
-    expect(within(nav).getByRole('link', { name: 'Admin' })).toBeInTheDocument()
+    const sidebar = screen.getByRole('complementary', { name: 'Main navigation' })
+    expect(within(sidebar).getByRole('link', { name: 'Instructor' })).toBeInTheDocument()
+    expect(within(sidebar).getByRole('link', { name: 'Admin' })).toBeInTheDocument()
     expect(screen.getByRole('heading', { name: 'Admin overview' })).toBeInTheDocument()
   })
 })
