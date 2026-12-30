@@ -163,3 +163,5 @@ export function EmptyState({ icon: Icon, title, description, action, className =
     </section>
   )
 }
+
+export { Modal, Tabs, Dropdown } from './overlays.jsx'
