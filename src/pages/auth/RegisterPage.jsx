@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { ArrowRight, Sparkles } from 'lucide-react'
 import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom'
-import { Badge, Button, Card, Input } from '../../components/ui/index.jsx'
+import { Badge, Button, Card, Input, Select } from '../../components/ui/index.jsx'
 import { useAuth } from '../../features/auth/useAuth.js'
 import { getReturnTo } from './returnTo.js'
 import './auth-pages.css'
@@ -11,6 +11,7 @@ function RegisterPage() {
   const location = useLocation()
   const navigate = useNavigate()
   const [errors, setErrors] = useState({})
+  const [role, setRole] = useState('student')
 
   if (user) return <Navigate to={getReturnTo(location.state)} replace />
 
@@ -32,7 +33,7 @@ function RegisterPage() {
     setErrors(nextErrors)
     if (Object.keys(nextErrors).length > 0) return
 
-    loginDemo(email, name)
+    loginDemo(email, name, role)
     navigate(getReturnTo(location.state), { replace: true })
   }
 
@@ -49,6 +50,16 @@ function RegisterPage() {
           <Input label="Email address" name="email" type="email" autoComplete="email" placeholder="you@example.com" required error={errors.email} />
           <Input label="Password" name="password" type="password" autoComplete="new-password" placeholder="At least 8 characters" minLength={8} required error={errors.password} />
           <Input label="Confirm password" name="confirmPassword" type="password" autoComplete="new-password" placeholder="Re-enter your password" required error={errors.confirmPassword} />
+          <Select
+            label="Demo role"
+            value={role}
+            onChange={(e) => setRole(e.target.value)}
+            options={[
+              { value: 'student', label: 'Student' },
+              { value: 'instructor', label: 'Instructor' },
+              { value: 'admin', label: 'Admin' },
+            ]}
+          />
           <Button className="auth-submit" type="submit">Create demo account <ArrowRight size={16} /></Button>
         </form>
         <p className="auth-switch">Already have a demo profile? <Link to="/login">Sign in</Link></p>
